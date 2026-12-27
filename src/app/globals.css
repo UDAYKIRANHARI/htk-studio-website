@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* HTK Studio Brand Color Palette (from assets/HTK-Studio.jpg) */
+:root {
+  /* Core Brand Tokens */
+  --htk-pale-gray: #e4e4e3;
+  --htk-deep-blue: #0e3449;
+  --htk-dark-cyan-1: #156663;
+  --htk-soft-cyan: #a7d8d6;
+  --htk-rich-cyan: #2e9491;
+  --htk-dark-cyan-4: #0e4f63;
+
+  /* Semantic Light Theme (Default) */
+  --background: #e4e4e3;
+  --surface: #f2f2f1;
+  --surface-elevated: #ffffff;
+  --surface-muted: #d6dad9;
+  --foreground: #0e3449;
+  --foreground-muted: #2c4c5e;
+  --border: #c2cbc9;
+  --border-strong: #9fb2af;
+  --primary: #0e3449;
+  --primary-hover: #0e4f63;
+  --primary-foreground: #f4f7f7;
+  --accent: #156663;
+  --accent-bright: #2e9491;
+  --accent-soft: #a7d8d6;
+  --accent-foreground: #ffffff;
+  --band-bg: #0e3449;
+  --band-fg: #f0f5f5;
+  --band-muted: #a7d8d6;
+  --ring: #2e9491;
+
+  /* Chatbot Avatar Palette (Light mode: Deep Blue & Cyan) */
+  --bot-head-1: #1e5f7a;
+  --bot-head-2: #0e3449;
+  --bot-head-3: #071e2b;
+  --bot-ear: #156663;
+  --bot-ear-stroke: #a7d8d6;
+  --bot-collar: #156663;
+  --bot-specular: #a7d8d6;
+  --bot-specular-op: 0.22;
+}
+
+.dark {
+  /* Semantic Dark Theme (Deep Blue & Cyan) */
+  --background: #081e2b;
+  --surface: #0e3449;
+  --surface-elevated: #113e56;
+  --surface-muted: #0b293a;
+  --foreground: #eef3f3;
+  --foreground-muted: #a7d8d6;
+  --border: #1b4f69;
+  --border-strong: #2e9491;
+  --primary: #a7d8d6;
+  --primary-hover: #c5e6e5;
+  --primary-foreground: #081e2b;
+  --accent: #2e9491;
+  --accent-bright: #a7d8d6;
+  --accent-soft: #156663;
+  --accent-foreground: #081e2b;
+  --band-bg: #061722;
+  --band-fg: #eef3f3;
+  --band-muted: #a7d8d6;
+  --ring: #a7d8d6;
+
+  /* Chatbot Avatar Palette (Dark mode: Crisp White & Cyan) */
+  --bot-head-1: #ffffff;
+  --bot-head-2: #eef2f2;
+  --bot-head-3: #cfd8da;
+  --bot-ear: #a7d8d6;
+  --bot-ear-stroke: #2e9491;
+  --bot-collar: #d6e0e2;
+  --bot-specular: #ffffff;
+  --bot-specular-op: 0.65;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-band-bg: var(--band-bg);
+  --color-band-fg: var(--band-fg);
+  --color-band-muted: var(--band-muted);
+
+  --color-htk-pale-gray: var(--htk-pale-gray);
+  --color-htk-deep-blue: var(--htk-deep-blue);
+  --color-htk-dark-cyan: var(--htk-dark-cyan-1);
+  --color-htk-soft-cyan: var(--htk-soft-cyan);
+  --color-htk-rich-cyan: var(--htk-rich-cyan);
+  --color-htk-ocean-cyan: var(--htk-dark-cyan-4);
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Subtle architectural grid texture matching HTK Studio's precision feel */
+.htk-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accessible visible focus styles */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* HTK Floating Chatbot Avatar Animations */
+@keyframes htk-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+@keyframes htk-bounce-talk {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  25% { transform: translateY(-5px) scale(1.03); }
+  50% { transform: translateY(-1px) scale(0.99); }
+  75% { transform: translateY(-4px) scale(1.02); }
+}
+
+@keyframes htk-tilt-think {
+  0%, 100% { transform: rotate(-6deg) translateY(-1px); }
+  50% { transform: rotate(6deg) translateY(-3px); }
+}
+
+@keyframes htk-lean-type {
+  0%, 100% { transform: translateY(1px) scale(1.04) rotate(-2deg); }
+  50% { transform: translateY(-2px) scale(1.05) rotate(2deg); }
+}
+
+@keyframes htk-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes htk-blink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.12); }
+}
+
+@keyframes htk-voice {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.htk-avatar-idle { animation: htk-float 3.4s ease-in-out infinite; }
+.htk-avatar-scrolling { transition: transform 180ms ease-out; }
+.htk-avatar-typing { animation: htk-lean-type 0.85s ease-in-out infinite; }
+.htk-avatar-asking { animation: htk-tilt-think 1.1s ease-in-out infinite; }
+.htk-avatar-answering { animation: htk-bounce-talk 0.65s ease-in-out infinite; }
+.htk-orbit-spin { animation: htk-orbit 2.4s linear infinite; transform-origin: 48px 48px; }
+.htk-eye-blink { animation: htk-blink 4.2s ease-in-out infinite; transform-origin: center; }
+.htk-voice-bar { animation: htk-voice 0.42s ease-in-out infinite; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .htk-avatar-idle,
+  .htk-avatar-typing,
+  .htk-avatar-asking,
+  .htk-avatar-answering,
+  .htk-orbit-spin,
+  .htk-eye-blink,
+  .htk-voice-bar {
+    animation: none;
+  }
+}
