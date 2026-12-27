@@ -53,7 +53,7 @@ export function HtkBotAvatar({
     <div
       className="relative inline-flex items-center justify-center"
       style={{ width: dimension, height: dimension }}
-      aria-label={`HTK Studio assistant avatar (${statusLabel[state]})`}
+      aria-label={`HTK Studios assistant avatar (${statusLabel[state]})`}
     >
       {/* Dynamic Aura Glow */}
       <span

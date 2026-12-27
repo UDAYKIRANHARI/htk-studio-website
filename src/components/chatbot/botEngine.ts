@@ -6,7 +6,7 @@ interface BotReply {
 }
 
 export const QUICK_QUESTIONS: string[] = [
-  "How do 10% / 15% / 20% tiers work?",
+  "How does commission work?",
   "Who pays for Google & Meta ads?",
   "Show me the 6-step process",
   "What services do you offer?",
@@ -28,7 +28,7 @@ export function generateBotReply(input: string): BotReply {
     q.includes("fee")
   ) {
     return {
-      text: "HTK Studio uses percentage-based commission tiers by lead channel:\n• Tier A — Meta Ads: 10%\n• Tier B — Website / WhatsApp: 15%\n• Tier C — Google Search Calls: 20%\n\nA one-time setup fee covers your site & tracking build, and ongoing commission only applies to real qualified leads. Try the calculator to plug in your average job value in ₹!",
+      text: "There is no fixed rate card. Our calculator uses example percentages by channel just to illustrate the maths:\n• Meta Ads example: 10%\n• Website / WhatsApp example: 15%\n• Google Search Calls example: 20%\n\nYour actual percentage is agreed with your business upfront, in writing, before work starts — and only ever applies to real qualified leads, never spam or fake enquiries. Try the calculator to plug in your average job value in ₹!",
       action: { label: "Open Commission Calculator", href: "#calculator" },
     };
   }
@@ -42,7 +42,7 @@ export function generateBotReply(input: string): BotReply {
     q.includes("account")
   ) {
     return {
-      text: "You always pay Google & Meta directly using your own card inside your own ad account. HTK Studio never holds, marks up, or controls your ad budget — 100% ownership stays with you.",
+      text: "You always pay Google & Meta directly using your own card inside your own ad account. HTK Studios never holds, marks up, or controls your ad budget — 100% ownership stays with you.",
       action: { label: "See Ground Rules", href: "#highlights" },
     };
   }
@@ -55,7 +55,7 @@ export function generateBotReply(input: string): BotReply {
     q.includes("timeline")
   ) {
     return {
-      text: "Every project follows our 6-step lifecycle:\n01. Discovery Brief\n02. Proposal & Setup Fee\n03. Build & Tracking\n04. Launch & Handover\n05. Monthly Growth Mode\n06. Reporting & Scale\n\nTap through each phase interactively in the Process section!",
+      text: "Every project follows our 6-step lifecycle:\n01. Discovery Brief\n02. Proposal & Agreed Terms\n03. Build & Tracking\n04. Launch & Handover\n05. Monthly Growth Mode\n06. Reporting & Scale\n\nTap through each phase interactively in the Process section!",
       action: { label: "Explore 6-Step Process", href: "#process" },
     };
   }
@@ -107,13 +107,13 @@ export function generateBotReply(input: string): BotReply {
 
   if (q.includes("hi") || q.includes("hello") || q.includes("hey")) {
     return {
-      text: "Hey there! I'm the HTK Studio assistant. Ask me about our 10% / 15% / 20% commission tiers, websites, Google & Meta Ads, or how we launch your local lead engine in 6 simple steps.",
+      text: "Hey there! I'm the HTK Studios assistant. Ask me about how commission works, websites, Google & Meta Ads, or how we launch your local lead engine in 6 simple steps.",
       action: { label: "Estimate My ROI (₹)", href: "#calculator" },
     };
   }
 
   return {
-    text: "Great question! I can explain our 4 core services, the 10% / 15% / 20% commission tiers, client-owned ad accounts, or our 6-step launch process — or connect you straight to the team for a custom quote.",
+    text: "Great question! I can explain our 4 core services, how commission works, client-owned ad accounts, or our 6-step launch process — or connect you straight to the team for a custom quote.",
     action: { label: "Request a Free Scope", href: "#contact" },
   };
 }

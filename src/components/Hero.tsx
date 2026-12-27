@@ -22,8 +22,8 @@ export function Hero() {
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--foreground-muted)] sm:text-lg">
             Mobile-first websites, Google &amp; Meta Ads, and Google Business Profile
-            setups built for small businesses and startups — with a one-time setup fee
-            and transparent pay-per-qualified-lead growth.
+            setups built for small businesses and startups — with terms agreed
+            upfront and no spam or fake leads ever billed.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -67,8 +67,8 @@ export function Hero() {
           <div className="relative overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[#0e3449] shadow-lg">
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <Image
-                src="/images/brand-image.png"
-                alt="HTK Studio workspace and glowing logo wall"
+                src="/images/brand-image.webp"
+                alt="HTK Studios workspace and glowing logo wall"
                 fill
                 sizes="(max-width: 1024px) 100vw, 440px"
                 className="object-cover"
@@ -77,7 +77,7 @@ export function Hero() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0e3449]/90 via-[#0e3449]/15 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-[#f0f5f5]">
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-[#a7d8d6]">
-                  HTK Studio System
+                  HTK Studios System
                 </p>
                 <p className="mt-1 font-[var(--font-display)] text-lg font-semibold leading-snug">
                   Website + Google Ads + Meta Ads + Local SEO
@@ -91,27 +91,27 @@ export function Hero() {
                 className="px-3 py-3.5 transition-colors hover:bg-[#156663]/40"
               >
                 <p className="font-[var(--font-display)] text-sm font-bold text-[#a7d8d6]">
-                  Tier A
+                  Meta Ads
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#d9e5e7]">Meta · 10%</p>
+                <p className="mt-0.5 text-[11px] text-[#d9e5e7]">Example in calculator</p>
               </a>
               <a
                 href="#calculator"
                 className="px-3 py-3.5 transition-colors hover:bg-[#156663]/40"
               >
                 <p className="font-[var(--font-display)] text-sm font-bold text-[#a7d8d6]">
-                  Tier B
+                  Web · WhatsApp
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#d9e5e7]">Web · 15%</p>
+                <p className="mt-0.5 text-[11px] text-[#d9e5e7]">Example in calculator</p>
               </a>
               <a
                 href="#calculator"
                 className="px-3 py-3.5 transition-colors hover:bg-[#156663]/40"
               >
                 <p className="font-[var(--font-display)] text-sm font-bold text-[#a7d8d6]">
-                  Tier C
+                  Google Search
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#d9e5e7]">Google · 20%</p>
+                <p className="mt-0.5 text-[11px] text-[#d9e5e7]">Example in calculator</p>
               </a>
             </div>
           </div>

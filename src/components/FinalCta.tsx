@@ -12,9 +12,9 @@ export function FinalCta() {
           Ready to stop losing local customers to competitors?
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#cfe0e3]">
-          Start with a clear 1-page scope: fixed setup fee for your website &amp;
-          tracking, your own ad accounts, and transparent pay-per-qualified-lead
-          growth.
+          Start with a clear 1-page scope: website &amp; tracking quoted
+          upfront, your own ad accounts, and terms agreed in writing before
+          any work starts.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -32,7 +32,7 @@ export function FinalCta() {
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-[#2e9491] bg-[#156663]/40 px-6 text-sm font-semibold text-white transition-colors hover:bg-[#156663]/70 sm:w-auto"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            WhatsApp HTK Studio
+            WhatsApp HTK Studios
           </a>
         </div>
       </div>

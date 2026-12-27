@@ -15,7 +15,12 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+// Set NEXT_PUBLIC_SITE_URL in Netlify once a custom domain is connected;
+// until then Netlify's automatic URL is used so OG previews still resolve.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.URL;
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: `${siteConfig.name} — ${siteConfig.tagline}`,
   description: siteConfig.description,
   openGraph: {
@@ -23,6 +28,13 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     type: "website",
     siteName: siteConfig.name,
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: siteConfig.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    images: ["/og-image.jpg"],
   },
 };
 

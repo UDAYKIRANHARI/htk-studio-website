@@ -7,7 +7,7 @@ import { generateBotReply, QUICK_QUESTIONS } from "./chatbot/botEngine";
 import type { AvatarState, ChatMessage, ScrollDirection } from "./chatbot/types";
 
 const STATE_BADGE: Record<AvatarState, string> = {
-  idle: "Ask HTK AI",
+  idle: "Ask HTK Studios",
   scrolling: "Scrolling with you",
   typing: "Listening…",
   asking: "Thinking…",
@@ -17,7 +17,7 @@ const STATE_BADGE: Record<AvatarState, string> = {
 const WELCOME_MSG: ChatMessage = {
   id: "welcome",
   sender: "bot",
-  text: "Hi! I'm the HTK Studio assistant. Ask me about our 10% / 15% / 20% commission tiers, setup fee, ads ownership, or our 6-step process.",
+  text: "Hi! I'm the HTK Studios assistant. Ask me about how commission works, ads ownership, or our 6-step process.",
   action: { label: "Try Commission Calculator", href: "#calculator" },
 };
 
@@ -169,7 +169,7 @@ export function FloatingChatbot() {
       {open && (
         <div
           role="dialog"
-          aria-label="HTK Studio AI Assistant"
+          aria-label="HTK Studios Assistant"
           className="flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] shadow-2xl"
         >
           {/* Header with Dynamic Animated Avatar */}
@@ -178,7 +178,7 @@ export function FloatingChatbot() {
               <HtkBotAvatar state={avatarState} scrollDir={scrollDir} size="sm" />
               <div className="leading-tight">
                 <p className="font-[var(--font-display)] text-sm font-bold">
-                  HTK Studio AI
+                  HTK Studios Assistant
                 </p>
                 <p className="text-[11px] font-medium text-[#a7d8d6] dark:text-[#156663]">
                   {STATE_BADGE[avatarState]}
@@ -263,8 +263,8 @@ export function FloatingChatbot() {
               type="text"
               value={input}
               onChange={(e) => handleInputChange(e.target.value)}
-              placeholder="Ask about tiers, ads, or steps…"
-              aria-label="Ask HTK Studio AI a question"
+              placeholder="Ask about commission, ads, or steps…"
+              aria-label="Ask HTK Studios Assistant a question"
               className="h-9 flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs text-[var(--foreground)] placeholder:text-[var(--foreground-muted)]/60"
             />
             <button
@@ -284,7 +284,7 @@ export function FloatingChatbot() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label={open ? "Close HTK Studio AI assistant" : "Open HTK Studio AI assistant"}
+        aria-label={open ? "Close HTK Studios Assistant assistant" : "Open HTK Studios Assistant assistant"}
         className="group flex items-center gap-2.5 rounded-full border border-[var(--border-strong)] bg-[#0e3449] py-1.5 pr-4 pl-1.5 text-[#f0f5f5] shadow-xl transition-all hover:scale-[1.03] active:scale-[0.98] dark:border-[#a7d8d6] dark:bg-white dark:text-[#0e3449]"
       >
         <HtkBotAvatar state={avatarState} scrollDir={scrollDir} size="lg" />

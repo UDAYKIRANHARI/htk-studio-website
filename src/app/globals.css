@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* HTK Studio Brand Color Palette (from assets/HTK-Studio.jpg) */
+/* HTK Studios Brand Color Palette (from assets/HTK-Studio.jpg) */
 :root {
   /* Core Brand Tokens */
   --htk-pale-gray: #e4e4e3;
@@ -121,7 +121,7 @@ body {
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-/* Subtle architectural grid texture matching HTK Studio's precision feel */
+/* Subtle architectural grid texture matching HTK Studios' precision feel */
 .htk-grid-bg {
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px),

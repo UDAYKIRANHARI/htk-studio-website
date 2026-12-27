@@ -23,6 +23,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     if (prefilledEstimate) {
@@ -31,18 +32,42 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
     }
   }, [prefilledEstimate]);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!name.trim() || !phone.trim() || !business.trim()) {
       setError("Please fill in your name, business name, and phone or WhatsApp number.");
       return;
     }
     setError("");
-    setSubmitted(true);
+    setSending(true);
+    try {
+      // Netlify Forms: static detection form lives in public/forms.html.
+      const body = new URLSearchParams({
+        "form-name": "contact",
+        name,
+        business,
+        phone,
+        service,
+        message,
+      });
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+      if (!res.ok) throw new Error(`Form submit failed: ${res.status}`);
+      setSubmitted(true);
+    } catch {
+      setError(
+        "We couldn't send the form just now. Please use the Direct WhatsApp button below — it sends the same details instantly.",
+      );
+    } finally {
+      setSending(false);
+    }
   }
 
   const composedWhatsApp = buildWhatsAppUrl(
-    `Hi HTK Studio! I'm ${name || "interested"} from ${business || "my business"} (${phone || "no phone yet"}). Interested in: ${service}.${message ? `\n\n${message}` : ""}`,
+    `Hi HTK Studios! I'm ${name || "interested"} from ${business || "my business"} (${phone || "no phone yet"}). Interested in: ${service}.${message ? `\n\n${message}` : ""}`,
   );
 
   return (
@@ -60,7 +85,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[var(--foreground-muted)]">
             Tell us about your business and service area. We&apos;ll reply with a
-            clear 1-page scope, fixed setup fee estimate, and recommended lead tier.
+            clear 1-page scope with terms agreed upfront — no fixed rate card, no surprises.
           </p>
 
           <div className="mt-8 space-y-4">
@@ -68,7 +93,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
               <div className="relative mx-auto aspect-square max-w-[260px]">
                 <Image
                   src="/images/logo.png"
-                  alt="HTK Studio logo"
+                  alt="HTK Studios logo"
                   fill
                   sizes="260px"
                   className="object-contain"
@@ -88,7 +113,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Message HTK Studio on WhatsApp"
+                  aria-label="Message HTK Studios on WhatsApp"
                   title="WhatsApp"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--accent-bright)] bg-[var(--accent)] text-white shadow-sm transition-transform hover:scale-105"
                 >
@@ -96,7 +121,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                 </a>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  aria-label="Email HTK Studio"
+                  aria-label="Email HTK Studios"
                   title="Email"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--foreground)] shadow-sm transition-all hover:scale-105 hover:border-[var(--accent-bright)] hover:text-[var(--accent)]"
                 >
@@ -115,12 +140,12 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                   <CheckIcon className="h-6 w-6" />
                 </span>
                 <h3 className="font-[var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-                  Brief received, {name}!
+                  Thanks, {name} — brief sent!
                 </h3>
                 <p className="mx-auto max-w-md text-sm leading-relaxed text-[var(--foreground-muted)]">
-                  Your inquiry for <strong>{business}</strong> ({service}) is ready.
-                  For instant follow-up, send this exact brief straight to us on
-                  WhatsApp below.
+                  Your inquiry for <strong>{business}</strong> ({service}) has
+                  been sent to us. For a faster reply, you can also send the
+                  same brief on WhatsApp below.
                 </p>
                 <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
                   <a
@@ -142,7 +167,21 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <form
+                name="contact"
+                method="POST"
+                data-netlify="true"
+                data-netlify-honeypot="bot-field"
+                onSubmit={handleSubmit}
+                className="space-y-4"
+                noValidate
+              >
+                <input type="hidden" name="form-name" value="contact" />
+                <p className="hidden" aria-hidden="true">
+                  <label>
+                    Don&apos;t fill this out: <input name="bot-field" />
+                  </label>
+                </p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -153,6 +192,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       required
                       value={name}
@@ -170,6 +210,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                     </label>
                     <input
                       id="contact-business"
+                      name="business"
                       type="text"
                       required
                       value={business}
@@ -190,6 +231,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                     </label>
                     <input
                       id="contact-phone"
+                      name="phone"
                       type="tel"
                       required
                       value={phone}
@@ -207,6 +249,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                     </label>
                     <select
                       id="contact-service"
+                      name="service"
                       value={service}
                       onChange={(e) => setService(e.target.value)}
                       className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)]"
@@ -229,6 +272,7 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                   </label>
                   <textarea
                     id="contact-message"
+                      name="message"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -249,9 +293,10 @@ export function ContactSection({ prefilledEstimate }: ContactSectionProps) {
                 <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                   <button
                     type="submit"
+                    disabled={sending}
                     className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-6 text-sm font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)]"
                   >
-                    Request Free Discovery Scope
+                    {sending ? "Sending…" : "Request Free Discovery Scope"}
                     <ArrowRightIcon className="h-4 w-4" />
                   </button>
                   <a

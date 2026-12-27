@@ -52,7 +52,7 @@ export function Services() {
           {/* Interactive Selector List */}
           <div
             role="tablist"
-            aria-label="HTK Studio core services"
+            aria-label="HTK Studios core services"
             className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
           >
             {siteConfig.services.map((service) => {
@@ -142,7 +142,7 @@ export function Services() {
                 href="#calculator"
                 className="inline-flex h-11 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent-bright)]"
               >
-                Estimate Commission (%)
+                Try the Example Calculator
               </a>
             </div>
           </div>

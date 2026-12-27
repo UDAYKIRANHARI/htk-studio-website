@@ -39,23 +39,24 @@ export interface FaqItem {
 }
 
 /**
- * Single source of truth for HTK Studio branding, contact info, and pricing.
- * Update placeholder phone/WhatsApp/email values here before publishing.
+ * Single source of truth for HTK Studios branding and contact info.
+ * Commission percentages below are illustrative examples for the calculator
+ * only — the final percentage is agreed with each business before work starts.
  */
 export const siteConfig = {
-  name: "HTK Studio",
+  name: "HTK Studios",
   tagline: "Built to be found. Wired to bring leads.",
   legacyTagline: "Turning products into presence",
   description:
-    "HTK Studio helps local small businesses and startups build a strong online presence and generate qualified leads through mobile-first websites, Google & Meta Ads, and Local SEO.",
+    "HTK Studios helps local small businesses and startups build a strong online presence and generate qualified leads through mobile-first websites, Google & Meta Ads, and Local SEO.",
   contact: {
-    phoneDisplay: "+91 98765 43210",
-    phoneHref: "tel:+919876543210",
-    whatsappNumber: "919876543210",
+    phoneDisplay: "+46 768 944 740",
+    phoneHref: "tel:+46768944740",
+    whatsappNumber: "46768944740",
     whatsappDefaultText:
-      "Hi HTK Studio! I want to get my business online and generate qualified leads.",
-    email: "hello@htkstudio.in",
-    location: "India · Serving Local Businesses & Startups",
+      "Hi HTK Studios! I want to get my business online and generate qualified leads.",
+    email: "udaykiranhari07@gmail.com",
+    location: "Remote · Serving Local Businesses & Startups Online Across India",
   },
   navLinks: [
     { label: "Services", href: "#services" },
@@ -79,15 +80,15 @@ export const siteConfig = {
     },
     {
       id: "tiers",
-      value: "3 Tiers",
-      label: "Transparent pay-per-qualified-lead model",
-      hint: "Tap to compare tiers",
+      value: "Example %",
+      label: "Illustrative commission by lead channel",
+      hint: "Tap to see the example",
     },
     {
       id: "commission",
-      value: "10 / 15 / 20%",
-      label: "Percentage commission tiers by channel",
-      hint: "Tap for quick ₹ math",
+      value: "Agreed upfront",
+      label: "Final percentage set per business, in writing",
+      hint: "Tap for example ₹ math",
     },
   ] satisfies MetricItem[],
   services: [
@@ -96,7 +97,7 @@ export const siteConfig = {
       title: "Websites & Landing Pages",
       summary:
         "Fast, mobile-first sites built to turn local searches and ad clicks into phone calls, WhatsApp chats, and form inquiries.",
-      pricingModel: "Fixed one-time setup fee",
+      pricingModel: "Quoted per business, agreed upfront",
       deliverables: [
         "Mobile-first responsive design",
         "Click-to-call, WhatsApp & lead form",
@@ -109,7 +110,7 @@ export const siteConfig = {
       title: "Google Ads Setup & Management",
       summary:
         "Capture high-intent customers actively searching for your service nearby, with clean keyword targeting and end-to-end call tracking.",
-      pricingModel: "Setup fee + per-lead commission",
+      pricingModel: "Agreed upfront — no spam or fake leads billed",
       deliverables: [
         "Search campaign & keyword structure",
         "High-converting ad copy & extensions",
@@ -122,7 +123,7 @@ export const siteConfig = {
       title: "Meta Ads Setup & Management",
       summary:
         "Put your business in front of nearby homeowners and buyers on Facebook & Instagram with clear offers and instant lead capture.",
-      pricingModel: "Setup fee + per-lead commission",
+      pricingModel: "Agreed upfront — no spam or fake leads billed",
       deliverables: [
         "Local audience & radius targeting",
         "Static ad copy & creative briefs",
@@ -135,7 +136,7 @@ export const siteConfig = {
       title: "Local SEO & Google Business Profile",
       summary:
         "Show up accurately on Google Maps across every branch and service area so nearby customers find and trust you first.",
-      pricingModel: "Fixed setup fee (add-on)",
+      pricingModel: "Quoted per business (add-on)",
       deliverables: [
         "Single or multi-branch GBP setup",
         "Service areas, categories & attributes",
@@ -156,9 +157,9 @@ export const siteConfig = {
         "We agree before launch what counts as a billable lead — no spam, wrong numbers, or duplicates.",
     },
     {
-      title: "Fixed setup, fair commission",
+      title: "Terms agreed before work starts",
       detail:
-        "A one-time setup fee covers your build and launch. Ongoing commission only runs on real leads.",
+        "Setup and any commission percentage are agreed with your business upfront, in writing. Commission only ever runs on real, qualified leads — never spam or fake enquiries.",
     },
     {
       title: "Tracked in one transparent log",
@@ -166,31 +167,6 @@ export const siteConfig = {
         "Every call, form, and WhatsApp inquiry is logged and reconciled with you every month.",
     },
   ],
-  caseStudy: {
-    id: "001-EXITPESTCONTROL",
-    client: "Exit Pest Control",
-    niche: "Local Pest Control Services",
-    stage: "Stage 3: Build — 2nd Branch GBP Setup",
-    summary:
-      "Helped a growing local pest control brand tighten its online presence, fix ad tracking issues, and expand visibility for a second service branch.",
-    highlights: [
-      {
-        label: "Website",
-        status: "Completed",
-        detail: "Conversion-focused site with direct lead capture",
-      },
-      {
-        label: "Ads Troubleshooting",
-        status: "Completed",
-        detail: "Campaign setup & tracking issues resolved",
-      },
-      {
-        label: "Local SEO / GBP",
-        status: "In Progress",
-        detail: "Adding & optimizing a 2nd branch Google Business Profile",
-      },
-    ],
-  },
   workflowSteps: [
     {
       phase: "01",
@@ -201,10 +177,10 @@ export const siteConfig = {
     },
     {
       phase: "02",
-      title: "Proposal & Setup Fee",
+      title: "Proposal & Agreed Terms",
       summary:
-        "One-page scope covering fixed setup fee, per-lead commission tier, and the client-funded ad spend rule.",
-      outcome: "Written terms & 50% deposit",
+        "One-page scope covering the work, the agreed percentage (if any), and the client-funded ad spend rule.",
+      outcome: "Written terms agreed upfront",
     },
     {
       phase: "03",
@@ -218,14 +194,14 @@ export const siteConfig = {
       title: "Launch & Handover",
       summary:
         "Site goes live on your domain, your card connects directly to your ad accounts, and every lead event is tested.",
-      outcome: "Live lead engine & balance closed",
+      outcome: "Live lead engine, tested end to end",
     },
     {
       phase: "05",
       title: "Monthly Growth Mode",
       summary:
         "Every incoming lead is logged as Qualified, Spam, or Duplicate. We reconcile monthly and keep optimizing ads.",
-      outcome: "Verified leads & commission billing",
+      outcome: "Verified leads, reconciled with you",
     },
     {
       phase: "06",
@@ -238,7 +214,7 @@ export const siteConfig = {
   leadTiers: [
     {
       id: "meta",
-      label: "Tier A · Meta Ads Lead",
+      label: "Example · Meta Ads Lead",
       channel: "Facebook & Instagram instant lead forms",
       commissionPct: 10,
       description: "Broad local awareness & instant offer inquiries",
@@ -247,7 +223,7 @@ export const siteConfig = {
     },
     {
       id: "web",
-      label: "Tier B · Website / WhatsApp",
+      label: "Example · Website / WhatsApp",
       channel: "Landing page form & WhatsApp chat leads",
       commissionPct: 15,
       description: "Warm prospects exploring your site & services",
@@ -256,7 +232,7 @@ export const siteConfig = {
     },
     {
       id: "google",
-      label: "Tier C · Google Search Call",
+      label: "Example · Google Search Call",
       channel: "High-intent search clicks & direct booking calls",
       commissionPct: 20,
       description: "Ready-to-buy customers actively searching right now",
@@ -265,16 +241,16 @@ export const siteConfig = {
     },
   ] satisfies LeadTier[],
   multiplierPresets: [
-    { label: "Standard (1×)", value: 1, hint: "10% / 15% / 20%" },
+    { label: "Example rates (1×)", value: 1, hint: "10% / 15% / 20% example" },
     { label: "Light (0.5×)", value: 0.5, hint: "5% / 7.5% / 10%" },
     { label: "Reduced (0.75×)", value: 0.75, hint: "7.5% / 11.3% / 15%" },
     { label: "Full-Service (1.25×)", value: 1.25, hint: "12.5% / 18.8% / 25%" },
   ],
   faqs: [
     {
-      question: "Do I pay HTK Studio for my Google or Meta ad spend?",
+      question: "Do I pay HTK Studios for my Google or Meta ad spend?",
       answer:
-        "No. You connect your own card directly inside your own Google Ads and Meta Ads accounts. HTK Studio never holds or marks up your ad budget.",
+        "No. You connect your own card directly inside your own Google Ads and Meta Ads accounts. HTK Studios never holds or marks up your ad budget.",
     },
     {
       question: "What counts as a 'qualified lead'?",
@@ -282,14 +258,14 @@ export const siteConfig = {
         "Before we launch, we agree on the exact rule in writing. Typically it is a real person inside your service area who calls, submits the form, or messages on WhatsApp about your service — excluding spam, wrong numbers, job seekers, and duplicate contacts within 30 days.",
     },
     {
-      question: "How do the 10% / 15% / 20% commission tiers work?",
+      question: "How does commission work?",
       answer:
-        "They are percentage commission rates by lead channel: Meta lead forms sit at Tier A (10%), Website/WhatsApp inquiries at Tier B (15%), and high-intent Google Search calls at Tier C (20%). The commission is calculated as a percentage of revenue generated from qualified leads in INR (₹) — use the calculator above to adjust your job value and close rate.",
+        "There is no fixed rate card. The calculator uses example percentages (10% / 15% / 20% by channel) just to illustrate the maths. Your actual percentage — if commission is part of your plan at all — is agreed with your business upfront, in writing, before any work starts, and it only ever applies to real qualified leads. No spam, wrong numbers, or fake enquiries are ever billed.",
     },
     {
-      question: "Why is there a fixed setup fee?",
+      question: "What does the setup cover, and what does it cost?",
       answer:
-        "The one-time setup fee (typically 50% upfront, 50% at launch) covers building your mobile-first website, configuring tracking pixels, optimizing your Google Business Profile, and preparing your ad campaigns properly from day one.",
+        "Setup covers building your mobile-first website, configuring tracking, optimizing your Google Business Profile, and preparing your ad campaigns properly from day one. The cost is quoted for your business and agreed upfront before work starts — no surprises later.",
     },
     {
       question: "Do you handle video ad production right now?",

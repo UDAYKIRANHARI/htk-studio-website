@@ -82,7 +82,7 @@ export function RoiCalculator({ onSendEstimate }: RoiCalculatorProps) {
     const channelSummary = calc.breakdown
       .map((b) => `${b.label} (${b.leads} leads @ ${b.effectivePct}%)`)
       .join(", ");
-    const summary = `ROI Estimate: ${monthlyLeads} qualified leads/mo (~${calc.estCustomers} booked jobs at ${closeRate}% close rate, avg ${formatINR(avgJobValue)}). Est. revenue: ${formatINR(calc.totalRevenue)}/mo. HTK percentage commission (${calc.blendedPct.toFixed(1)}% avg): ${formatINR(calc.totalCommission)}/mo. You keep: ${formatINR(calc.netKept)}/mo. Channels: ${channelSummary}.`;
+    const summary = `ROI Estimate: ${monthlyLeads} qualified leads/mo (~${calc.estCustomers} booked jobs at ${closeRate}% close rate, avg ${formatINR(avgJobValue)}). Est. revenue: ${formatINR(calc.totalRevenue)}/mo. Example commission at ${calc.blendedPct.toFixed(1)}% avg (final % agreed upfront): ${formatINR(calc.totalCommission)}/mo. You keep: ${formatINR(calc.netKept)}/mo. Channels: ${channelSummary}.`;
     onSendEstimate(summary);
     const el = document.getElementById("contact");
     el?.scrollIntoView({ behavior: "smooth" });
@@ -96,14 +96,16 @@ export function RoiCalculator({ onSendEstimate }: RoiCalculatorProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-            Interactive Commission Calculator (10% / 15% / 20%)
+            Interactive Commission Calculator — Illustrative Example
           </p>
           <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
             Estimate your percentage commission &amp; net revenue
           </h2>
           <p className="mt-3 text-base text-[var(--foreground-muted)]">
-            Commission tiers are percentage-based by channel: Meta Ads (10%),
-            Website / WhatsApp (15%), and Google Search (20%). Pick your active
+            This calculator uses example percentages by channel — Meta Ads
+            (10%), Website / WhatsApp (15%), Google Search (20%) — only to
+            illustrate the maths. Your actual percentage is agreed with your
+            business upfront, in writing, before any work starts. Pick your
             channels, enter your average job value in ₹, and preview what you keep.
           </p>
         </div>
@@ -113,7 +115,7 @@ export function RoiCalculator({ onSendEstimate }: RoiCalculatorProps) {
           <div className="space-y-6 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 lg:col-span-7">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--foreground-muted)]">
-                1. Active Lead Channels (% Commission)
+                1. Active Lead Channels (example % commission)
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {siteConfig.leadTiers.map((tier) => {
@@ -151,7 +153,7 @@ export function RoiCalculator({ onSendEstimate }: RoiCalculatorProps) {
                         {tier.label.split("·")[1]?.trim()}
                       </span>
                       <span className="mt-1 font-mono text-xs font-semibold text-[var(--accent)]">
-                        {effectivePct}% commission
+                        {effectivePct}% example commission
                       </span>
                     </button>
                   );
@@ -165,7 +167,7 @@ export function RoiCalculator({ onSendEstimate }: RoiCalculatorProps) {
                   htmlFor="calc-multiplier"
                   className="text-xs font-semibold uppercase tracking-wider text-[var(--foreground-muted)]"
                 >
-                  2. Rate Scale (Base 10% / 15% / 20% × {multiplier})
+                  2. Example Rate Scale (10% / 15% / 20% × {multiplier})
                 </label>
                 <span className="font-mono text-xs font-bold text-[var(--accent)]">
                   {Number((10 * multiplier).toFixed(1))}% /{" "}
@@ -307,7 +309,7 @@ export function RoiCalculator({ onSendEstimate }: RoiCalculatorProps) {
 
               <div className="mt-4 rounded-lg border border-[#1b4f69] bg-[#0b293a] p-4">
                 <p className="text-xs text-[#cfe0e3]">
-                  HTK Commission ({calc.blendedPct.toFixed(1)}% blended)
+                  Example commission ({calc.blendedPct.toFixed(1)}% blended)
                 </p>
                 <p className="mt-1 font-[var(--font-display)] text-3xl font-bold text-white sm:text-4xl">
                   {formatINR(calc.totalCommission)}
@@ -315,7 +317,7 @@ export function RoiCalculator({ onSendEstimate }: RoiCalculatorProps) {
                 </p>
                 <p className="mt-1 text-xs text-[#a7d8d6]">
                   ~{formatINR(Math.round(calc.avgPerLead))} per lead equivalent ·
-                  Fixed setup fee quoted separately
+                  Setup quoted separately, agreed upfront
                 </p>
               </div>
 

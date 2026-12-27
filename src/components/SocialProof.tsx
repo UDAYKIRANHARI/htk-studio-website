@@ -97,11 +97,11 @@ export function SocialProof() {
           >
             <div className="mb-5 flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3.5">
               <p className="font-[var(--font-display)] text-base font-bold text-[var(--foreground)] sm:text-lg">
-                {activePanel === "steps" && "The 6-Step HTK Studio Lifecycle"}
+                {activePanel === "steps" && "The 6-Step HTK Studios Lifecycle"}
                 {activePanel === "ownership" && "100% Client-Owned Ad Accounts"}
-                {activePanel === "tiers" && "3 Commission Tiers by Lead Channel"}
+                {activePanel === "tiers" && "Example Commission Rates by Lead Channel"}
                 {activePanel === "commission" &&
-                  "Quick % Commission Example (INR ₹)"}
+                  "Quick % Commission Example (INR ₹) — illustrative only"}
               </p>
               <button
                 type="button"
@@ -206,11 +206,16 @@ export function SocialProof() {
                     </div>
                   ))}
                 </div>
+                <p className="text-xs text-[var(--foreground-muted)]">
+                  These percentages are examples to show the maths. Your actual
+                  percentage is agreed with your business upfront, in writing —
+                  and no spam or fake leads are ever billed.
+                </p>
                 <a
                   href="#calculator"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
                 >
-                  Open full interactive commission calculator
+                  Open the illustrative commission calculator
                   <ArrowRightIcon className="h-4 w-4" />
                 </a>
               </div>

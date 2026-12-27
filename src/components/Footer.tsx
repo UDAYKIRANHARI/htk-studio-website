@@ -21,7 +21,7 @@ export function Footer() {
               <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-[#e4e4e3] p-0.5">
                 <Image
                   src="/images/logo-mark.png"
-                  alt="HTK Studio mark"
+                  alt="HTK Studios mark"
                   width={36}
                   height={36}
                   className="h-full w-full object-contain scale-125"
@@ -68,7 +68,7 @@ export function Footer() {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Message HTK Studio on WhatsApp"
+                  aria-label="Message HTK Studios on WhatsApp"
                   title="WhatsApp"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--accent-bright)] bg-[var(--accent)] text-white transition-transform hover:scale-105"
                 >
@@ -76,7 +76,7 @@ export function Footer() {
                 </a>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  aria-label="Email HTK Studio"
+                  aria-label="Email HTK Studios"
                   title="Email"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--foreground)] transition-all hover:scale-105 hover:border-[var(--accent-bright)] hover:text-[var(--accent)]"
                 >
@@ -91,7 +91,7 @@ export function Footer() {
           <p className="text-xs text-[var(--foreground-muted)]">
             © 2026 {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-1.5" aria-label="HTK Studio brand palette">
+          <div className="flex items-center gap-1.5" aria-label="HTK Studios brand palette">
             {brandSwatches.map((swatch) => (
               <span
                 key={swatch.hex}

@@ -21,7 +21,7 @@ export function Faq() {
             Common questions, straight answers
           </h2>
           <p className="mt-3 text-base text-[var(--foreground-muted)]">
-            Everything you should know about setup fees, ad spend ownership, and
+            Everything you should know about costs, ad spend ownership, and
             qualified leads before we start.
           </p>
         </div>

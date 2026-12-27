@@ -20,7 +20,7 @@ export function Header() {
           <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-[#e4e4e3] p-0.5">
             <Image
               src="/images/logo-mark.png"
-              alt="HTK Studio mark"
+              alt="HTK Studios mark"
               width={40}
               height={40}
               className="h-full w-full object-contain scale-125"
@@ -29,7 +29,7 @@ export function Header() {
           </span>
           <div className="leading-none">
             <span className="block font-[var(--font-display)] text-base font-bold tracking-tight text-[var(--foreground)]">
-              HTK Studio
+              HTK Studios
             </span>
             <span className="hidden text-[11px] font-medium tracking-wide text-[var(--foreground-muted)] sm:block">
               Local Growth &amp; Lead Systems
